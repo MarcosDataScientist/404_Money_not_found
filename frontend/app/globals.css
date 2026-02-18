@@ -1,0 +1,444 @@
+@import "tailwindcss";
+
+@variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* Neobrutalism Color Palette */
+    --background: 54 100% 91%;
+    /* #fffad3 Pale Yellow */
+    --foreground: 0 0% 0%;
+    /* #000000 Black */
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 54 100% 85%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 54 50% 85%;
+    --muted-foreground: 0 0% 54%;
+    --accent: 54 100% 85%;
+    --accent-foreground: 0 0% 0%;
+    --destructive: 0 78% 71%;
+    /* #ff6b6b Red */
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 0 0% 0%;
+    --radius: 0.5rem;
+
+    /* Custom Neobrutalism Colors */
+    --neo-yellow: 54 100% 91%;
+    --neo-red: 0 78% 71%;
+    --neo-teal: 174 62% 57%;
+    --neo-green: 137 52% 63%;
+    --neo-mint: 162 62% 73%;
+    --neo-violet: 270 60% 65%;
+    --neo-orange: 30 100% 65%;
+    --neo-pink: 330 80% 75%;
+
+    /* Shadow */
+    --neo-shadow: 6px 6px 0px 0px #000000;
+    --neo-shadow-sm: 3px 3px 0px 0px #000000;
+    --neo-shadow-lg: 8px 8px 0px 0px #000000;
+    --neo-shadow-hover: 8px 8px 0px 0px #000000;
+  }
+
+  .dark {
+    --background: 222 47% 11%;
+    /* Slate 950 */
+    --foreground: 210 40% 98%;
+    /* Slate 50 */
+    --card: 217 33% 17%;
+    /* Slate 900 */
+    --card-foreground: 210 40% 98%;
+    --popover: 217 33% 17%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 222 47% 11%;
+    --secondary: 217 33% 17%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217 33% 17%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 217 33% 17%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 28% 27%;
+    /* Slate 700 */
+    --input: 217 33% 17%;
+    --ring: 24 95% 53%;
+    /* Orange */
+
+    /* Custom Neobrutalism Colors in Dark Mode */
+    --neo-yellow: 24 95% 53%;
+    /* Orange Accent */
+    --neo-shadow: 0px 0px 0px 0px transparent;
+    --neo-shadow-sm: 0px 0px 0px 0px transparent;
+    --neo-shadow-lg: 0px 0px 0px 0px transparent;
+    --neo-shadow-hover: 0px 0px 0px 0px transparent;
+  }
+}
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+  --radius-radius: var(--radius);
+
+  --color-neo-yellow: hsl(var(--neo-yellow));
+  --color-neo-red: hsl(var(--neo-red));
+  --color-neo-teal: hsl(var(--neo-teal));
+  --color-neo-green: hsl(var(--neo-green));
+  --color-neo-mint: hsl(var(--neo-mint));
+  --color-neo-violet: hsl(var(--neo-violet));
+  --color-neo-orange: hsl(var(--neo-orange));
+  --color-neo-pink: hsl(var(--neo-pink));
+
+  --shadow-neo: var(--neo-shadow);
+  --shadow-neo-sm: var(--neo-shadow-sm);
+  --shadow-neo-lg: var(--neo-shadow-lg);
+  --shadow-neo-hover: var(--neo-shadow-hover);
+
+  --font-sans: 'Inter', sans-serif;
+  --font-display: 'DM Sans', sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
+    background-color: hsl(var(--background));
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+  }
+}
+
+@layer components {
+
+  /* Neobrutalism Card Style */
+  .neo-card {
+    @apply bg-card border-[3px] border-border rounded-lg;
+    box-shadow: var(--neo-shadow);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .neo-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--neo-shadow-hover);
+  }
+
+  .neo-card:active {
+    transform: translate(4px, 4px);
+    box-shadow: var(--neo-shadow-sm);
+  }
+
+  /* Neobrutalism Button Styles */
+  .neo-button {
+    @apply px-6 py-3 font-bold text-foreground bg-background border-[3px] border-border rounded-lg;
+    box-shadow: var(--neo-shadow);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    font-family: var(--font-display);
+  }
+
+  .neo-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: var(--neo-shadow-hover);
+  }
+
+  .neo-button:active {
+    transform: translate(4px, 4px);
+    box-shadow: var(--neo-shadow-sm);
+  }
+
+  /* Color Variants */
+  .neo-button-primary {
+    @apply bg-black text-white;
+  }
+
+  .neo-button-red {
+    @apply bg-[#ff6b6b] text-white;
+  }
+
+  .neo-button-teal {
+    @apply bg-[#4ecdc4] text-black;
+  }
+
+  .neo-button-green {
+    @apply bg-[#6bcf7f] text-black;
+  }
+
+  .neo-button-yellow {
+    @apply bg-[#ffe66d] text-black;
+  }
+
+  /* Input Styles */
+  .neo-input {
+    @apply px-4 py-3 bg-background border-[3px] border-border rounded-lg outline-none;
+    box-shadow: var(--neo-shadow-sm);
+    transition: all 0.2s ease;
+  }
+
+  .neo-input:focus {
+    box-shadow: var(--neo-shadow);
+    transform: translate(-1px, -1px);
+  }
+
+  /* Badge Styles */
+  .neo-badge {
+    @apply px-3 py-1 text-sm font-bold border-[2px] border-border rounded-full;
+    font-family: var(--font-display);
+  }
+
+  .neo-badge-green {
+    @apply bg-[#6bcf7f] text-black;
+  }
+
+  .neo-badge-red {
+    @apply bg-[#ff6b6b] text-white;
+  }
+
+  .neo-badge-yellow {
+    @apply bg-[#ffe66d] text-black;
+  }
+
+  .neo-badge-teal {
+    @apply bg-[#4ecdc4] text-black;
+  }
+
+  /* Navigation Item */
+  .neo-nav-item {
+    @apply flex items-center gap-3 px-4 py-3 font-medium text-foreground rounded-lg transition-all duration-200;
+    font-family: var(--font-display);
+  }
+
+  .neo-nav-item:hover {
+    @apply bg-black/5;
+    transform: translateX(4px);
+  }
+
+  .neo-nav-item.active {
+    @apply bg-black text-white;
+    box-shadow: var(--neo-shadow-sm);
+  }
+
+  /* Progress Bar */
+  .neo-progress {
+    @apply h-6 bg-background border-[3px] border-border rounded-full overflow-hidden;
+    box-shadow: inset 2px 2px 0px 0px rgba(0, 0, 0, 0.1);
+  }
+
+  .neo-progress-bar {
+    @apply h-full transition-all duration-500;
+  }
+
+  /* Stat Card Colors */
+  .neo-stat-green {
+    @apply bg-[#6bcf7f];
+  }
+
+  .neo-stat-teal {
+    @apply bg-[#4ecdc4];
+  }
+
+  .neo-stat-red {
+    @apply bg-[#ff6b6b];
+  }
+
+  .neo-stat-yellow {
+    @apply bg-[#ffe66d];
+  }
+
+  .neo-stat-violet {
+    @apply bg-[#a78bfa];
+  }
+
+  .neo-stat-pink {
+    @apply bg-[#f9a8d4];
+  }
+}
+
+@layer utilities {
+
+  /* Animation utilities */
+  .animate-in {
+    animation: animateIn 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes animateIn {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-in-left {
+    animation: slideInLeft 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  }
+
+  @keyframes slideInLeft {
+    from {
+      opacity: 0;
+      transform: translateX(-30px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  .animate-pop {
+    animation: pop 0.4s cubic-bezier(0.68, -0.6, 0.32, 1.6) forwards;
+  }
+
+  @keyframes pop {
+    from {
+      opacity: 0;
+      transform: scale(0.8);
+    }
+
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Stagger delays */
+  .stagger-1 {
+    animation-delay: 0.05s;
+  }
+
+  .stagger-2 {
+    animation-delay: 0.1s;
+  }
+
+  .stagger-3 {
+    animation-delay: 0.15s;
+  }
+
+  .stagger-4 {
+    animation-delay: 0.2s;
+  }
+
+  .stagger-5 {
+    animation-delay: 0.25s;
+  }
+
+  .stagger-6 {
+    animation-delay: 0.3s;
+  }
+
+  /* Hide scrollbar */
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+  
+/* Global scrollbar (default) */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: hsl(var(--background));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #000;
+  border-radius: 4px;
+  border: 2px solid hsl(var(--background));
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: hsl(var(--muted-foreground));
+  border-color: hsl(var(--background));
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--foreground));
+}
+
+/* Custom Scrollbar for Cards - Higher Specificity */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+  border-radius: 3px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: hsl(var(--foreground));
+  border-radius: 3px;
+  border: none;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground));
+}
+
+/* Selection color */
+/* Selection color */
+::selection {
+  background: hsl(var(--neo-yellow)); /* Use accent color */
+  color: hsl(var(--background));
+}
+
+/* Focus styles */
+/* Focus styles */
+*:focus-visible {
+  outline: 3px solid hsl(var(--ring));
+  outline-offset: 2px;
+}
